@@ -21,7 +21,7 @@ out="$(python3 "$PICKER" "$PANE_ID" "$PANE_CWD" all | fzf \
   --bind "ctrl-f:change-prompt(📄  )+reload(python3 '$PICKER' '$PANE_ID' '$PANE_CWD' file)" \
   --bind "ctrl-u:change-prompt(🔗  )+reload(python3 '$PICKER' '$PANE_ID' '$PANE_CWD' url)" \
   --bind "ctrl-g:change-prompt(🌿  )+reload(python3 '$PICKER' '$PANE_ID' '$PANE_CWD' git)" \
-  --preview-window='right:55%:wrap' \
+  --preview-window='down:55%:wrap' \
   --preview "python3 '$PICKER' preview {3} {4} {5} '$PANE_CWD'" \
 )" || exit 0
 
