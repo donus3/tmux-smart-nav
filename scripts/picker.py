@@ -714,7 +714,7 @@ def render_header(active_mode: str) -> str:
         ("code", "^k", "Code"),
         ("block", "^b", "Blocks"),
         ("line", "^l", "Lines"),
-        ("agent", "^s", "Agents"),
+        ("agent", "^t", "Agents"),
     ]
     parts = []
     for key, shortcut, label in tabs:
@@ -727,9 +727,9 @@ def render_header(active_mode: str) -> str:
     if active_mode == "agent":
         hints = "\033[2mEnter: jump │ ^x: clear │ ^d: clear done │ ^/: preview │ Alt-j/k: scroll\033[0m"
     elif active_mode in ("code", "block", "line"):
-        hints = "\033[2mEnter/^y: copy │ ^i: insert │ Tab: multi │ ^/: preview │ Alt-j/k: scroll\033[0m"
+        hints = "\033[2mEnter/^y: copy │ ^i: insert │ ^s: multi │ ^/: preview │ Alt-j/k: scroll\033[0m"
     else:
-        hints = "\033[2mEnter: open/copy/jump │ ^y: copy │ ^i: insert │ ^o: new win │ Tab: multi │ ^/: preview\033[0m"
+        hints = "\033[2mEnter: open/copy/jump │ ^y: copy │ ^i: insert │ ^o: new win │ ^s: multi │ ^/: preview\033[0m"
     return f"{tab_bar}\n{hints}"
 
 
@@ -781,7 +781,7 @@ def preview(kind: str, target: str, meta: str, cwd: str):
             f"  \033[1mEnter\033[0m   Open in browser\n"
             f"  \033[1mCtrl-y\033[0m  Copy URL to clipboard\n"
             f"  \033[1mCtrl-i\033[0m  Insert URL into pane\n"
-            f"  \033[1mTab\033[0m     Multi-select items"
+            f"  \033[1mCtrl-s\033[0m  Multi-select items"
         )
     elif kind in ("CODE", "BLOCK", "LINE"):
         if not target or not os.path.isfile(target):

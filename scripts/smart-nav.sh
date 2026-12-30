@@ -112,7 +112,8 @@ out="$(printf '%s\n' "$initial_items" | fzf \
   --bind "ctrl-k:change-prompt(💻 code> )+change-header(${HDR_CODE})+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" code)" \
   --bind "ctrl-b:change-prompt(📋 block> )+change-header(${HDR_BLOCK})+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" block)" \
   --bind "ctrl-l:change-prompt(📝 line> )+change-header(${HDR_LINE})+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" line)" \
-  --bind "ctrl-s:change-prompt(🤖 agent> )+change-header(${HDR_AGENT})+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" agent)" \
+  --bind "ctrl-t:change-prompt(🤖 agent> )+change-header(${HDR_AGENT})+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" agent)" \
+  --bind 'ctrl-s:toggle+down' \
   --bind "ctrl-x:execute-silent(test {3} = AGENT && \"\$SMART_NAV_AGENT_SCRIPT\" set clear {4})+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" agent)+change-prompt(🤖 agent> )+change-header(${HDR_AGENT})" \
   --bind "ctrl-d:execute-silent(\"\$SMART_NAV_AGENT_SCRIPT\" clear-all-done)+reload(python3 \"\$SMART_NAV_PICKER\" \"\$SMART_NAV_PANE_ID\" \"\$SMART_NAV_PANE_CWD\" agent)+change-prompt(🤖 agent> )+change-header(${HDR_AGENT})" \
   --bind 'ctrl-/:toggle-preview' \
@@ -123,7 +124,9 @@ out="$(printf '%s\n' "$initial_items" | fzf \
 
 key="$(printf '%s\n' "$out" | sed -n '1p')"
 if [ "$key" = "ctrl-v" ]; then
-  "$VIM_COPY" "$PANE_ID"
+  printf -v q_vim '%q' "$VIM_COPY"
+  printf -v q_pane '%q' "$PANE_ID"
+  tmux run-shell -b "tmux display-popup -C 2>/dev/null || true; tmux display-popup -E -w 100% -h 100% -B -- $q_vim $q_pane"
   exit 0
 fi
 
@@ -277,7 +280,7 @@ case "$key" in
         case "$kind" in
           FILE)  open_file_in_tmux split "$target" "$meta" ;;
           URL)   open_url "$target"; tmux display-message "Opened: $target" ;;
-          GIT)   tmux display-popup -E -w 85% -h 80% -T " git show $target " -- sh -c 'git -C "$1" show --color=always "$2" | less -R' _ "$PANE_CWD" "$target" ;;
+          GIT)   git -C "$PANE_CWD" show --color=always "$target" | less -R ;;
           AGENT) jump_to_pane "$target" ;;
           CODE|BLOCK|LINE)
             if [ -f "$target" ]; then

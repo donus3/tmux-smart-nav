@@ -26,7 +26,7 @@ bind_if_enabled() {
 }
 
 # Primary unified UI (all finding types + Ctrl-v Vim Copy in one popup)
-NAV_CMD="tmux display-popup -E -w 90% -h 82% -T ' smart-nav ' -- ${Q_DIR}/scripts/smart-nav.sh #{q:pane_id} #{q:pane_current_path} all"
+NAV_CMD="tmux display-popup -E -w 90% -h 90% -T ' smart-nav ' -- ${Q_DIR}/scripts/smart-nav.sh #{q:pane_id} #{q:pane_current_path} all"
 bind_if_enabled root   "$(get_tmux_option @smart_nav_root_key 'M-f')" "$NAV_CMD"
 bind_if_enabled prefix "$(get_tmux_option @smart_nav_key 'F')"        "$NAV_CMD"
 
@@ -44,10 +44,10 @@ if [ "$EXTRA" = "on" ]; then
   def_ag_root="M-A";   def_ag_key="A"
 fi
 
-BLOCK_CMD="tmux display-popup -E -w 90% -h 82% -T ' smart-nav ' -- ${Q_DIR}/scripts/smart-nav.sh #{q:pane_id} #{q:pane_current_path} block"
-VIM_CMD="tmux display-popup -E -w 95% -h 90% -T ' vim-copy ' -- ${Q_DIR}/scripts/vim-copy.sh #{q:pane_id}"
+BLOCK_CMD="tmux display-popup -E -w 90% -h 90% -T ' smart-nav ' -- ${Q_DIR}/scripts/smart-nav.sh #{q:pane_id} #{q:pane_current_path} block"
+VIM_CMD="tmux display-popup -E -w 100% -h 100% -B -- ${Q_DIR}/scripts/vim-copy.sh #{q:pane_id}"
 AGENT_JUMP_CMD="${Q_DIR}/scripts/agent-status.sh jump"
-AGENT_LIST_CMD="tmux display-popup -E -w 90% -h 82% -T ' smart-nav ' -- ${Q_DIR}/scripts/smart-nav.sh #{q:pane_id} #{q:pane_current_path} agent"
+AGENT_LIST_CMD="tmux display-popup -E -w 90% -h 90% -T ' smart-nav ' -- ${Q_DIR}/scripts/smart-nav.sh #{q:pane_id} #{q:pane_current_path} agent"
 
 bind_if_enabled root   "$(get_tmux_option @smart_nav_copy_root_key "$def_copy_root")"       "$BLOCK_CMD"
 bind_if_enabled prefix "$(get_tmux_option @smart_nav_copy_key "$def_copy_key")"             "$BLOCK_CMD"

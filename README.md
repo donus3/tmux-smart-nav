@@ -7,7 +7,7 @@ Unified, zero-bloat tmux plugin for modern AI-agent & developer terminal workflo
 - **All (`^a`, default)**: Waiting/done AI agents + verified existing files (`path:line:col`, `file.ts(42,10)`, Python tracebacks, quoted paths, git diff paths) + URLs & localhost/0.0.0.0 ports + verified Git SHAs + fenced markdown code blocks.
 - **Files (`^f`)**, **URLs (`^u`)**, **Git (`^g`)**: Dedicated filtered tabs with live `bat`/fallback/`git show` previews.
 - **Code (`^k`)**, **Blocks (`^b`)**, **Lines (`^l`)**: Copy intact fenced markdown code blocks (preserving blank lines inside code!), paragraph output blocks, or single lines with live preview, wrapped lines joined, and ANSI/OSC stripped.
-- **Agents (`^s`)**: Live AI agent switcher across all tmux sessions/panes (sorted by `⏳ waiting` → `✓ done` → `⚙ working`, with elapsed time & live ANSI pane preview, `^x` clear, `^d` clear all done).
+- **Agents (`^t`)**: Live AI agent switcher across all tmux sessions/panes (sorted by `⏳ waiting` → `✓ done` → `⚙ working`, with elapsed time & live ANSI pane preview, `^x` clear, `^d` clear all done).
 - **Vim Visual Copy (`^v`)**: Seamlessly hands off the same popup into Neovim (with `flash.nvim` jump labels if installed & full Vim motions/text-objects); `y` copies & closes, `Enter` pastes straight into the pane.
 
 ## Requirements
@@ -52,14 +52,14 @@ run-shell '~/.config/tmux/plugins/tmux-smart-nav/smart-nav.tmux'
 | Key | Action |
 | :--- | :--- |
 | `^a` / `^f` / `^u` / `^g` | Switch tab: **All** / **Files** / **URLs** / **Git SHAs** |
-| `^k` / `^b` / `^l` / `^s` | Switch tab: **Code** (fenced) / **Blocks** / **Lines** / **Agents** |
+| `^k` / `^b` / `^l` / `^t` | Switch tab: **Code** (fenced) / **Blocks** / **Lines** / **Agents** |
 | `^v` | Hand off popup directly to **Vim Visual Copy** (Neovim) |
 | `Enter` | Smart default: open file in split / open URL / `git show` / copy code, block, or line / jump to agent pane |
 | `^y` | Copy selected item(s) to clipboard + tmux buffer |
 | `^i` | Insert selected item(s) directly into originating pane (bracketed paste) |
 | `^o` | Open file or git commit in a new tmux window |
 | `^x` / `^d` | Clear selected agent status / clear all `done` agents |
-| `Tab` | Multi-select items (copy, insert, or open multiple at once) |
+| `^s` | Multi-select items (copy, insert, or open multiple at once) |
 | `^/` | Toggle preview window |
 | `Alt-j` / `Alt-k` / `PgUp` / `PgDn` | Scroll preview |
 
